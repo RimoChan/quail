@@ -1,0 +1,15 @@
+允许:
+  - 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+  - 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+  - 'C:\Windows\System32\mstsc.exe'
+  - 'C:\Windows\System32\PING.EXE'
+  - 'D:\Program Files\Microsoft VS Code\Code.exe'
+
+忽略:
+  - 'C:\Windows\System32\svchost.exe'
+  - 'C:\Windows\System32\taskhostw.exe'
+  - 'C:\Windows\System32\wermgr.exe'
+  - 'C:\Windows\System32\smartscreen.exe'
+  - 'C:\Windows\System32\DriverStore\FileRepository\*\Display.NvContainer\NVDisplay.Container.exe'
+  - 'C:\Program Files\NVIDIA Corporation\NvContainer\nvcontainer.exe'
+  - 'C:\Program Files (x86)\Google\GoogleUpdater\*\updater.exe'
