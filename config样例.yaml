@@ -1,11 +1,11 @@
-允许:
+允许上网:
   - 'C:\Program Files\Google\Chrome\Application\chrome.exe'
   - 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
   - 'C:\Windows\System32\mstsc.exe'
   - 'C:\Windows\System32\PING.EXE'
   - 'D:\Program Files\Microsoft VS Code\Code.exe'
 
-忽略:
+忽略上网:
   - 'C:\Windows\System32\svchost.exe'
   - 'C:\Windows\System32\taskhostw.exe'
   - 'C:\Windows\System32\wermgr.exe'

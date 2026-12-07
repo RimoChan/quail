@@ -16,12 +16,12 @@ def 执行命令(cmd):
 
 
 def 注册(config):
-    允许 = yaml.safe_load(open(config, encoding='utf-8'))['允许']
+    允许上网 = yaml.safe_load(open(config, encoding='utf-8'))['允许上网']
     命令列表 = [
         'Set-NetFirewallProfile -Profile Domain,Private,Public -DefaultOutboundAction Block',
         'Remove-NetFirewallRule -DisplayName "白名单-*" -ErrorAction SilentlyContinue',
     ]
-    for path in 允许:
+    for path in 允许上网:
         name = f'白名单-{os.path.basename(path)}'
         命令列表.append(f'New-NetFirewallRule -DisplayName "{name}" -Direction Outbound -Program "{path}" -Action Allow')
     执行命令('\n'.join(命令列表))
@@ -55,8 +55,8 @@ def 转换路径(path, 映射):
     return path
 
 
-def 监控(config, 冷却=60):
-    忽略 = yaml.safe_load(open(config, encoding='utf-8'))['忽略']
+def 监控上网(config, 冷却=60):
+    忽略上网 = yaml.safe_load(open(config, encoding='utf-8'))['忽略上网']
     映射 = 设备路径映射()
     最近提示 = {}
 
@@ -72,7 +72,7 @@ def 监控(config, 冷却=60):
         pid = data.get('ProcessId', '')
         target = f"{data.get('DestAddress', '')}:{data.get('DestPort', '')}"
         now = time.time()
-        if any(fnmatch.fnmatch(app.lower(), p.lower()) for p in 忽略):
+        if any(fnmatch.fnmatch(app.lower(), p.lower()) for p in 忽略上网):
             if now - 最近提示.get(app, 0) >= 冷却:
                 最近提示[app] = now
                 print(f'[忽略] {app} -> {target}')
