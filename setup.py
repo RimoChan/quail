@@ -5,7 +5,7 @@ with open('README.md', encoding='utf-8') as f:
 
 setup(
     name='quail',
-    version='1.0.0',
+    version='1.0.1',
     description='鹌鹑！',
     long_description=readme,
     long_description_content_type='text/markdown',

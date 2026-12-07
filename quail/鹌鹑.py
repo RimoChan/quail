@@ -69,7 +69,7 @@ def 监控上网(config, 冷却=60):
         if data.get('Direction') != '%%14593':
             return
         app = 转换路径(data.get('Application', ''), 映射)
-        pid = data.get('ProcessId', '')
+        pid = data.get('ProcessID', '')
         target = f"{data.get('DestAddress', '')}:{data.get('DestPort', '')}"
         now = time.time()
         if any(fnmatch.fnmatch(app.lower(), p.lower()) for p in 忽略上网):
